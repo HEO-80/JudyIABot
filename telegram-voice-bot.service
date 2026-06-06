@@ -1,0 +1,14 @@
+[Unit]
+Description=Telegram Voice Bot (Whisper + Gemini + Piper)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/telegram-bot
+ExecStart=%h/telegram-bot/venv/bin/python bot.py
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target
